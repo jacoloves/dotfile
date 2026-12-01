@@ -13,6 +13,8 @@ require("lazy").setup({
     -- 言語非依存の util/ui extras はここに残す
     { import = "lazyvim.plugins.extras.util.mini-hipatterns" },
     { import = "lazyvim.plugins.extras.ui.mini-starter" },
+    -- スニペットは LuaSnip を使う(haskell-snippets を補完に出すため)
+    { import = "lazyvim.plugins.extras.coding.luasnip" },
     -- lazy.nvim の import はサブディレクトリを自動再帰しないため、
     -- この 1 行が無いと lang/ 配下は一切読まれない
     { import = "plugins.lang" },
