@@ -99,7 +99,7 @@ dotfile/
 | **Go** | gopls | gofumpt / goimports | 自動インポート |
 | **TypeScript/JS** | vtsls | prettier | Node.js スニペット |
 | **Python** | pyright | Ruff | 静的型チェック + リント |
-| **Haskell** | hls | ormolu | 関数型プログラミング |
+| **Haskell** | hls | fourmolu | 関数型プログラミング |
 | **Scala** | Metals | scalafmt | |
 | **C/C++** | clangd | ClangFormat | |
 | **Terraform** | terraform-ls | terraform fmt | |
