@@ -67,5 +67,56 @@ it("フォーマッタに fourmolu が指定されている", function()
   assert(provider == "fourmolu", "指定がありません: " .. tostring(provider))
 end)
 
+-- ビルド&実行のテスト
+-- vim.cmd を差し替え、実際にはビルドせず「実行されるはずのコマンド」を調べる
+local tmp = vim.fn.resolve(vim.fn.tempname())
+
+--- files を作り、target を開いた状態で lhs を押したときの端末コマンドを返す
+local function terminal_cmd(files, target, lhs)
+  local dir = tmp .. "/" .. vim.fn.sha256(table.concat(files) .. lhs):sub(1, 8)
+  for _, f in ipairs(files) do
+    vim.fn.mkdir(vim.fn.fnamemodify(dir .. "/" .. f, ":h"), "p")
+    vim.fn.writefile({}, dir .. "/" .. f)
+  end
+  vim.cmd("edit! " .. vim.fn.fnameescape(dir .. "/" .. target))
+  vim.bo.filetype = "haskell"
+  dofile(ftplugin)
+  local map = vim.fn.maparg(lhs, "n", false, true)
+  assert(map.buffer == 1, lhs .. " がバッファローカルで定義されていません")
+
+  local original, captured = vim.cmd, nil
+  vim.cmd = function(c)
+    captured = c:match("terminal (.*)$") or captured
+  end
+  local ok, err = pcall(map.callback)
+  vim.cmd = original
+  assert(ok, err)
+  return assert(captured, "端末コマンドが実行されていません"), dir
+end
+
+it("単一ファイルは ghc でビルドし、実行はしない(<leader>rb)", function()
+  local cmd = terminal_cmd({ "a.hs" }, "a.hs", " rb")
+  assert(cmd:find("ghc -Wall", 1, true), cmd)
+  assert(cmd:find("-fforce-recomp", 1, true), cmd)
+  assert(not cmd:find("&& '[^']*haskell_out'$"), "実行まで含まれています: " .. cmd)
+end)
+
+it("単一ファイルはビルドに続けて実行する(<leader>rr)", function()
+  local cmd = terminal_cmd({ "b.hs" }, "b.hs", " rr")
+  assert(cmd:find("&& '[^']*haskell_out'$"), cmd)
+end)
+
+it("*.cabal があれば、その場所で cabal を使う", function()
+  local cmd, dir = terminal_cmd({ "p.cabal", "app/Main.hs" }, "app/Main.hs", " rr")
+  assert(cmd == "cd '" .. dir .. "' && cabal run", cmd)
+  cmd = terminal_cmd({ "q.cabal", "app/Main.hs" }, "app/Main.hs", " rb")
+  assert(cmd:find("&& cabal build all", 1, true), cmd)
+end)
+
+it("stack.yaml があれば *.cabal より stack を優先する", function()
+  local cmd, dir = terminal_cmd({ "stack.yaml", "s.cabal", "app/Main.hs" }, "app/Main.hs", " rr")
+  assert(cmd == "cd '" .. dir .. "' && stack build && stack run", cmd)
+end)
+
 io.write(failures == 0 and "すべて成功\n" or (failures .. " 件失敗\n"))
 os.exit(failures == 0 and 0 or 1)
