@@ -24,11 +24,6 @@
 
 ```
 dotfile/
-├── .claude/                    # Claude Code カスタム設定
-│   ├── CLAUDE.md               # 詳細な開発ガイドライン（Shotaro 固有）
-│   └── commands/               # カスタムスキル定義
-│       ├── digger.md           # コード解析スキル
-│       └── plugin-setup.md     # プラグイン設定スキル
 ├── .config/                    # XDG_CONFIG_HOME 相当
 │   ├── nvim/                   # Neovim 設定（LazyVim ベース）
 │   │   ├── init.lua            # エントリポイント
@@ -268,11 +263,9 @@ brew bundle dump       # 現在の環境を Brewfile に書き出す
 
 ## 🤖 AI 支援開発（Claude Code + Copilot）
 
-### Claude Code 設定（`.claude/`）
+### Claude Code 設定
 
-- **設定ファイル**: `.claude/CLAUDE.md` → 詳細な開発ガイドライン
-- **カスタムスキル**: `.claude/commands/` → `digger`・`plugin-setup`
-- **Neovim 統合**: `<leader>ac` で Claude Code パネルをトグル
+- `~/.claude` の設定は、このリポジトリではなく専用の非公開リポジトリで管理する
 
 ### 重要ルール（コード変更前に必読）
 
