@@ -266,6 +266,7 @@ brew bundle dump       # 現在の環境を Brewfile に書き出す
 ### Claude Code 設定
 
 - `~/.claude` の設定は、このリポジトリではなく専用の非公開リポジトリで管理する
+- **Neovim 統合**: `<leader>ac` で Claude Code パネルをトグル
 
 ### 重要ルール（コード変更前に必読）
 
