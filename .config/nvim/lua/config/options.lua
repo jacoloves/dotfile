@@ -28,9 +28,6 @@ vim.o.shiftwidth = 2
 vim.o.virtualedit = "block"
 vim.o.wildmenu = true
 
--- シンタクスハイライト
-vim.cmd("syntax enable")
-
 -- リスト文字とリスト表示の設定
 vim.o.list = true
 vim.o.listchars = "tab:>-,extends:<,trail:-"
